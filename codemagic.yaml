@@ -1,0 +1,98 @@
+
+workflows:
+  ios-build:
+    name: iOS Build for TrollStore
+    max_build_duration: 60
+    environment:
+      xcode: latest
+    scripts:
+      - name: Build iOS app
+        script: |
+          xcodebuild clean build \
+            -project BinanceTrader.xcodeproj \
+            -scheme BinanceTrader \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGNING_ALLOWED=NO \
+            DEVELOPMENT_TEAM="" \
+            SKIP_INSTALL=NO \
+            BUILD_DIR=/tmp/build
+      - name: Find and copy Swift libraries
+        script: |
+          APP_PATH=/tmp/build/Release-iphoneos/BinanceTrader.app
+          mkdir -p "$APP_PATH/Frameworks"
+          
+          echo "=== Finding Swift library path ==="
+          
+          SWIFT_LIB=$(find /Applications -name "libswiftCore.dylib" -type f 2>/dev/null | head -1)
+          
+          if [ -z "$SWIFT_LIB" ]; then
+            echo "Searching in /Library..."
+            SWIFT_LIB=$(find /Library -name "libswiftCore.dylib" -type f 2>/dev/null | head -1)
+          fi
+          
+          if [ -z "$SWIFT_LIB" ]; then
+            echo "Searching with mdfind..."
+            SWIFT_LIB=$(mdfind "libswiftCore.dylib" 2>/dev/null | head -1)
+          fi
+          
+          if [ -z "$SWIFT_LIB" ]; then
+            echo "Searching in xcode-select path..."
+            SWIFT_LIB=$(find "$(xcode-select -p)" -name "libswiftCore.dylib" -type f 2>/dev/null | head -1)
+          fi
+          
+          if [ -n "$SWIFT_LIB" ] && [ -f "$SWIFT_LIB" ]; then
+            SWIFT_LIB_PATH=$(dirname "$SWIFT_LIB")
+            echo "Found Swift libraries at: $SWIFT_LIB_PATH"
+            echo "Listing files:"
+            ls -la "$SWIFT_LIB_PATH" | head -10
+            
+            NEEDED_LIBS=$(otool -L "$APP_PATH/BinanceTrader" | grep '/usr/lib/swift/' | awk '{print $1}' | sed 's|/usr/lib/swift/||')
+            
+            echo ""
+            echo "=== Copying Swift libraries ==="
+            COUNT=0
+            while IFS= read -r lib; do
+              if [ -n "$lib" ]; then
+                LIB_SRC="$SWIFT_LIB_PATH/$lib"
+                if [ -f "$LIB_SRC" ]; then
+                  cp "$LIB_SRC" "$APP_PATH/Frameworks/"
+                  echo "OK: $lib"
+                  COUNT=$((COUNT+1))
+                else
+                  echo "MISSING: $lib"
+                fi
+              fi
+            done <<< "$NEEDED_LIBS"
+            
+            echo ""
+            echo "=== Summary ==="
+            echo "Copied $COUNT libraries"
+            echo "Frameworks size: $(du -sh "$APP_PATH/Frameworks/")"
+            ls -la "$APP_PATH/Frameworks/"
+          else
+            echo "ERROR: Could not find libswiftCore.dylib"
+            echo "Searching entire system..."
+            find / -name "libswiftCore.dylib" -type f 2>/dev/null | head -5
+          fi
+      - name: Package IPA
+        script: |
+          APP_PATH=/tmp/build/Release-iphoneos/BinanceTrader.app
+          echo "=== App size before packaging ==="
+          du -sh "$APP_PATH"
+          ls -la "$APP_PATH/"
+          
+          mkdir -p /tmp/Payload
+          cp -R "$APP_PATH" /tmp/Payload/
+          cd /tmp
+          zip -r BinanceTrader.ipa Payload
+          
+          echo ""
+          echo "=== Final IPA ==="
+          ls -la /tmp/BinanceTrader.ipa
+          du -sh /tmp/BinanceTrader.ipa
+    artifacts:
+      - /tmp/BinanceTrader.ipa

@@ -1,0 +1,256 @@
+
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		00C302E628A6F5E9002C8D0B /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00C302E528A6F5E9002C8D0B /* AppDelegate.swift */; };
+		00C302EA28A6F5E9002C8D0B /* ViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00C302E928A6F5E9002C8D0B /* ViewController.swift */; };
+		00C302EC28A6F5E9002C8D0B /* SignalModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00C302EB28A6F5E9002C8D0B /* SignalModel.swift */; };
+		00C302EE28A6F5E9002C8D0B /* WebSocketManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00C302ED28A6F5E9002C8D0B /* WebSocketManager.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		00C302E528A6F5E9002C8D0B /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		00C302E928A6F5E9002C8D0B /* ViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewController.swift; sourceTree = "<group>"; };
+		00C302EB28A6F5E9002C8D0B /* SignalModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignalModel.swift; sourceTree = "<group>"; };
+		00C302ED28A6F5E9002C8D0B /* WebSocketManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WebSocketManager.swift; sourceTree = "<group>"; };
+		00C302F828A6F5E9002C8D0B /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		00C302FA28A6F5E9002C8D0B /* BinanceTrader.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = BinanceTrader.app; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		00C302FC28A6F5E9002C8D0B /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		00C302FF28A6F5E9002C8D0B = {
+			isa = PBXGroup;
+			children = (
+				00C3030028A6F5E9002C8D0B /* BinanceTrader */,
+				00C3030128A6F5E9002C8D0B /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		00C3030028A6F5E9002C8D0B /* BinanceTrader */ = {
+			isa = PBXGroup;
+			children = (
+				00C302E528A6F5E9002C8D0B /* AppDelegate.swift */,
+				00C302E928A6F5E9002C8D0B /* ViewController.swift */,
+				00C302EB28A6F5E9002C8D0B /* SignalModel.swift */,
+				00C302ED28A6F5E9002C8D0B /* WebSocketManager.swift */,
+				00C302F828A6F5E9002C8D0B /* Info.plist */,
+			);
+			path = BinanceTrader;
+			sourceTree = "<group>";
+		};
+		00C3030128A6F5E9002C8D0B /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				00C302FA28A6F5E9002C8D0B /* BinanceTrader.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		00C302FB28A6F5E9002C8D0B /* BinanceTrader */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 00C3030228A6F5E9002C8D0B /* Build configuration list for PBXNativeTarget "BinanceTrader" */;
+			buildPhases = (
+				00C3030328A6F5E9002C8D0B /* Sources */,
+				00C302FC28A6F5E9002C8D0B /* Frameworks */,
+				00C3030428A6F5E9002C8D0B /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = BinanceTrader;
+			productName = BinanceTrader;
+			productReference = 00C302FA28A6F5E9002C8D0B /* BinanceTrader.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		00C3030528A6F5E9002C8D0B /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1500;
+				LastUpgradeCheck = 1500;
+				TargetAttributes = {
+					00C302FB28A6F5E9002C8D0B = {
+						CreatedOnToolsVersion = 15.0;
+					};
+				};
+			};
+			buildConfigurationList = 00C3030628A6F5E9002C8D0B /* Build configuration list for PBXProject "BinanceTrader" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 00C302FF28A6F5E9002C8D0B;
+			productRefGroup = 00C3030128A6F5E9002C8D0B /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				00C302FB28A6F5E9002C8D0B /* BinanceTrader */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		00C3030428A6F5E9002C8D0B /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		00C3030328A6F5E9002C8D0B /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				00C302E628A6F5E9002C8D0B /* AppDelegate.swift in Sources */,
+				00C302EA28A6F5E9002C8D0B /* ViewController.swift in Sources */,
+				00C302EC28A6F5E9002C8D0B /* SignalModel.swift in Sources */,
+				00C302EE28A6F5E9002C8D0B /* WebSocketManager.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		00C3030728A6F5E9002C8D0B /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				IPHONEOS_DEPLOYMENT_TARGET = 16.4;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		00C3030828A6F5E9002C8D0B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.4;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_VERSION = 5.0;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		00C3030928A6F5E9002C8D0B /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = BinanceTrader/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.4;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.binancetrader.app;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMBED_STANDARD_LIBRARIES = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		00C3030A28A6F5E9002C8D0B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = BinanceTrader/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.4;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.binancetrader.app;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMBED_STANDARD_LIBRARIES = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		00C3030228A6F5E9002C8D0B /* Build configuration list for PBXNativeTarget "BinanceTrader" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				00C3030928A6F5E9002C8D0B /* Debug */,
+				00C3030A28A6F5E9002C8D0B /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		00C3030628A6F5E9002C8D0B /* Build configuration list for PBXProject "BinanceTrader" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				00C3030728A6F5E9002C8D0B /* Debug */,
+				00C3030828A6F5E9002C8D0B /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 00C3030528A6F5E9002C8D0B /* Project object */;
+}
